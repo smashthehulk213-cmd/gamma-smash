@@ -1,0 +1,6 @@
+{
+  "name": "Hulk: Gamma Run",
+  "description": "A 3D endless runner game where Hulk sprints down a city avenue, jumps over obstacles, and slides left and right across traffic lanes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
