@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
+  Download,
   Pause,
   Play,
   RotateCcw,
@@ -433,10 +434,24 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <div className="text-xs text-zinc-400">
-                Collect Gamma Capsules for speed &amp; score surges
-              </div>
+            <div className="mt-5 flex items-center justify-between gap-3">
+              {typeof window !== 'undefined' &&
+              window.location.protocol !== 'file:' &&
+              !window.location.pathname.endsWith('hulk-gamma-run.html') ? (
+                <a
+                  href="/hulk-gamma-run.html"
+                  download="index.html"
+                  title="Download self-contained HTML file for GitHub Pages"
+                  className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-zinc-700 bg-zinc-900 px-3.5 text-xs font-semibold whitespace-nowrap text-zinc-200 transition-colors hover:border-zinc-600 hover:bg-zinc-800"
+                >
+                  <Download className="h-3.5 w-3.5 text-emerald-400" />
+                  <span>HTML File</span>
+                </a>
+              ) : (
+                <div className="text-xs text-zinc-400">
+                  Collect Gamma Capsules for speed &amp; score surges
+                </div>
+              )}
               <button
                 type="button"
                 onClick={handleStartGame}
